@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ember Ridge GP</title>
-<link rel="icon" href="data:,">
+<title>Ember Ridge GP — a sunset top-down racer</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<canvas id="game"></canvas>
-<div id="help">Ember Ridge GP — arrows / WASD to drive, SPACE to drift, P pause, M mute, R restart</div>
-<script type="module" src="src/main.js"></script>
+  <div id="stage">
+    <canvas id="game" width="1280" height="800"></canvas>
+    <p id="hint">Ember Ridge GP · pick a track and a car, then hit START RACE. No network, no build step — this page is the whole game.</p>
+  </div>
+  <script type="module" src="main.js"></script>
 </body>
 </html>

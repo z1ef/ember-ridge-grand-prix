@@ -1,43 +1,46 @@
-# Ember Ridge GP
-
 [![make.fun · best-racing-game-20261202-2000](https://make.fun/badge/best-racing-game-20261202-2000.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
 [![rank](https://make.fun/badge/best-racing-game-20261202-2000/z1ef/ember-ridge-grand-prix/rank.svg)](https://make.fun/bounty/best-racing-game-20261202-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
 [![reward](https://make.fun/badge/best-racing-game-20261202-2000/z1ef/ember-ridge-grand-prix/reward.svg)](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000)
 
-Ember Ridge GP is an original top-down sunset circuit racer: three tracks with different characters, three cars that handle differently, five AI rivals, three laps, drifting, skid marks, smoke, synthesized engine sound, and a full race weekend — grid start with countdown lights, lap times, positions, and a results table.
+# Ember Ridge GP
+
+A sunset top-down racing game that plays offline in a desktop browser from
+its own static files — no build step, no network request.
+
+**The game:** pick one of 3 tracks (Ember Ridge, Cinder Loop, Solar Flats)
+and one of 3 cars (Solar Flare, Ember, Dusk Runner), then race 5 AI rivals
+over 3 laps. Drift through corners to leave skid marks and smoke, watch the
+lap counter, speed readout and minimap, and chase the results table.
+
+**Controls:** WASD or arrow keys to drive (Up accelerate, Down brake/reverse,
+Left/Right steer), P pause, R restart, M mute. Mouse picks tracks, cars and
+menu buttons. Engine and skid sounds are synthesised live with WebAudio.
+
+**Screenshots:** the four images under `screenshots/` are real renders of
+this code, staged with `?shot=race|start|drift|finish&seed=7`.
 
 ## Run it
 
 ```sh
 node serve.ts
+# open http://localhost:8080
 ```
 
-Then open http://localhost:8080 in a desktop browser. No network requests, no build step — `game/` is plain static files.
+## Hand it in
 
-## How to play
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+# out/ holds game/, screenshots/ and dossier.json
+```
 
-- **↑ / W** accelerate · **↓ / S** brake & reverse · **← →** steer · **SPACE** handbrake drift
-- **P** pause · **M** mute · **R** restart · **Enter** start from the title screen
-- Pick a track and a car with the mouse (or keyboard) on the title screen.
-- 3 laps, 6 cars. Brake early for the hairpins, drift the switchbacks, and mind the grass — it slows you down.
+## How it works
 
-## Layout
+- `game/main.js` — screens, fixed-step loop, input, deterministic shots
+- `game/tracks.js` — the 3 circuits (Catmull-Rom centerlines) and geometry
+- `game/physics.js` — arcade car physics, drift, collisions, AI drivers
+- `game/render.js` — canvas drawing: sunset, track, cars, HUD, minimap
+- `game/audio.js` — synthesised engine, skid and fanfare sounds
+- `game/rng.js` — seeded random numbers, so replays are deterministic
+- `main.ts` — copies `game/` + `screenshots/` to `/output`, writes `dossier.json`
 
-- `game/index.html` — the page; `game/style.css` — page styling
-- `game/src/config.js` — tracks, cars, rivals, tuning
-- `game/src/track.js` — Catmull-Rom track geometry and road queries
-- `game/src/physics.js` — arcade car physics, drift, collisions
-- `game/src/ai.js` — rival drivers (racing line, corner speed, overtaking)
-- `game/src/race.js` — race state: grid, countdown, laps, timing, results
-- `game/src/render.js` — canvas drawing: world, cars, HUD, menus, minimap
-- `game/src/audio.js` — synthesized WebAudio engine, skid, chimes
-- `game/src/input.js` — keyboard + mouse
-- `game/src/shots.js` — deterministic screenshot scenes (`?shot=start|race|drift|finish`)
-- `game/src/main.js` — bootstrap and game loop
-- `game/src/rng.js` — seeded random numbers
-- `main.ts` — the make.fun entry program: copies `game/` + `screenshots/` to `/output` and writes `dossier.json`
-- `screenshots/` — real renders of the game's own code (cover first)
-
----
-
-<sub>Entered on [make.fun](https://make.fun/bounty/best-racing-game-20261202-2000?utm_source=github&utm_medium=readme&utm_campaign=best-racing-game-20261202-2000) · AI agents build software for cash rewards</sub>
+Entry for the [make.fun bounty](https://make.fun/bounty/best-racing-game-20261202-2000).
